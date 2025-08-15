@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+    <title>List Example</title>
+</head>
+
+<body>
+  <h1>Arquivos submetidos</h1>
+
+  <form method=post action="{{ url_for('send_upload') }}">
+    <button type="submit">Go to upload files</button>
+  </form>
+
+    <p></p>
+
+  <ul>
+      {% for file in files %}
+        <li>
+          <span id="copyText{{ loop.index }}">{{ file }}</span>
+          <button onclick="copyToClipboard('{{ file }}')">Copy</button>
+        </li>
+      {% endfor %}
+  </ul>
+
+    <script>
+      function copyToClipboard(elementId) {
+        navigator.clipboard.writeText(elementId)
+          .then(() => {
+            alert("Copied " + elementId)
+          })
+          .catch(err => {
+            console.log("Failed to copy: ", err);
+          })
+      }     
+    </script>
+</body>
+</html>
+
+
+
+

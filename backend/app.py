@@ -8,6 +8,8 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
 @app.route("/")
 def index():
     list_files = os.listdir(app.config['UPLOAD_FOLDER'])
@@ -25,16 +27,20 @@ def allowed_file(filename):
 def upload_file():
     if request.method == 'POST':
         if 'file' not in request.files:
-            flash('No file part')
+            print('No file part')
+
             return redirect('/upload')
+
         file = request.files['file']
 
         if file.filename == '':
             print('No selected file')
+
             return redirect('/upload')
+
         if file and allowed_file(file.filename):
             filename = secure_filename(file.filename)
             file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
-
+            
             return redirect(url_for('index'))
     return render_template('upload_file.html')

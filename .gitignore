@@ -1,22 +1,30 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
+*.py[cod]
+*.egg-info/
+*.egg
+.env
 venv/
-.venv/
+.env.*
+**/__pycache__/
+*.py[cod]
 
-# Flask
-instance/
+# Docker
+*.log
+docker-compose.override.yml
+.docker/
 
-# Editor/IDE specific files
+media/
+
+# VSCode/IDE/editor settings
 .vscode/
 .idea/
-*.sublime-project
-*.sublime-workspace
+*.swp
+*.swo
 
-# OS generated files
+# MacOS
 .DS_Store
-Thumbs.db
+
+# NGINX logs (se gerar)
+nginx/logs/
+

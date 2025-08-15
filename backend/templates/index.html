@@ -11,7 +11,6 @@
     <button type="submit">Go to upload files</button>
   </form>
 
-    <p></p>
 
   <ul>
       {% for file in files %}
@@ -23,10 +22,10 @@
   </ul>
 
     <script>
-      function copyToClipboard(elementId) {
-        navigator.clipboard.writeText(elementId)
+      function copyToClipboard(filename) {
+        navigator.clipboard.writeText(filename)
           .then(() => {
-            alert("Copied " + elementId)
+            alert("Copied " + filename)
           })
           .catch(err => {
             console.log("Failed to copy: ", err);
